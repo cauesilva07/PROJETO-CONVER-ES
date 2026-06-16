@@ -1,5 +1,5 @@
 body {
-<<<<<<< HEAD
+
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #25ffb6;
             display: flex;
@@ -70,17 +70,7 @@ body {
             color: #95a5a6;
             margin-top: 10px;
         }
-=======
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color: #202124;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    color: white;
-}
-
+/*  */
 .conversor-box {
     background-color: #333538;
     padding: 30px;
@@ -165,4 +155,4 @@ button:hover {
 .erro {
     color: #f28b82;
 }
->>>>>>> 0dac36aa71e4c93b5d226ceecdb771e1602c7683
+
