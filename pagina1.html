@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Centímetros para Metros</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>📏 Conversor de Medidas</h1>
+
+        <input
+            type="number"
+            id="cm"
+            placeholder="Digite o valor em centímetros"
+        >
+
+        <button onclick="converter()">
+            Converter
+        </button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function converter() {
+            const cm = parseFloat(document.getElementById("cm").value);
+            const resultado = document.getElementById("resultado");
+
+            if (isNaN(cm)) {
+                resultado.innerHTML = "Digite um valor válido!";
+                return;
+            }
+
+            const metros = cm / 100;
+
+            resultado.innerHTML = `
+                ${cm} cm <br>
+                = <br>
+                <strong>${metros} m</strong>
+            `;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura Moderno</title>
+    <!-- Link para fonte moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="pagina2.css">
+</head>
+<body>
+
+<div class="card">
+    <h1>Conversor de Temperatura</h1>
+    <p class="subtitle">Transforme Kelvin em Celsius instantaneamente</p>
+    
+    <div class="input-group">
+        <label for="kelvinInput">Graus Kelvin (K)</label>
+        <input type="number" id="kelvinInput" placeholder="Ex: 300" min="0" step="any" oninput="converter()">
+    </div>
+
+    <div class="result-container">
+        <div id="resultadoWrapper">
+            <div class="result-label">Resultado em Celsius</div>
+            <div class="result-value" id="resultado">-273.15 °C</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function converter() {
+        const input = document.getElementById('kelvinInput');
+        const kelvin = parseFloat(input.value);
+        const wrapper = document.getElementById('resultadoWrapper');
+
+        if (input.value === "") {
+            wrapper.innerHTML = `
+                <div class="result-label">Resultado em Celsius</div>
+                <div class="result-value">-273.15 °C</div>
+            `;
+            return;
+        }
+
+        if (isNaN(kelvin)) {
+            wrapper.innerHTML = `<div class="error-message">Insira um número válido.</div>`;
+            return;
+        }
+
+        if (kelvin < 0) {
+            wrapper.innerHTML = `<div class="error-message">Valor abaixo do zero absoluto (0 K).</div>`;
+            return;
+        }
+
+        const celsius = kelvin - 273.15;
+        
+        wrapper.innerHTML = `
+            <div class="result-label">Resultado em Celsius</div>
+            <div class="result-value">${celsius.toFixed(2)} °C</div>
+        `;
+    }
+</script>
+
+</body>
+</html>
