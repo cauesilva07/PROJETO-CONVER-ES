@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Dólar para Real</title>
+    <link rel="stylesheet" href="pagina4.css">
+</head>
+<body>
+
+<div class="conversor-container">
+    <h2>Conversor de Moeda</h2>
+    
+    <div class="input-group">
+        <label for="valorDolar">Valor em Dólar (USD):</label>
+        <input type="number" id="valorDolar" placeholder="Ex: 100" step="0.01" min="0">
+    </div>
+
+    <button onclick="converterMoeda()">Converter para Real</button>
+
+    <div class="resultado" id="resultado">R$ 0,00</div>
+    <div class="cotacao-atual" id="cotacao">Carregando cotação atual...</div>
+</div>
+
+<script>
+    // URL da API para pegar a cotação do Dólar Comercial (USD-BRL)
+    const urlApi = "https://economia.awesomeapi.com.br/last/USD-BRL";
+    let cotacaoDolar = 0;
+
+    // Função para buscar a cotação em tempo real assim que a página carrega
+    async function buscarCotacao() {
+        try {
+            const resposta = await fetch(urlApi);
+            const dados = await respuesta.json();
+            // A API retorna o valor em dados.USDBRL.bid
+            cotacaoDolar = parseFloat(dados.USDBRL.bid);
+            
+            document.getElementById('cotacao').innerText = `Cotação atual: $1.00 = R$ ${cotacaoDolar.toFixed(2)}`;
+        } catch (erro) {
+            console.error("Erro ao buscar cotação:", erro);
+            document.getElementById('cotacao').innerText = "Erro ao carregar cotação. Usando padrão de R$ 5.00";
+            cotacaoDolar = 5.00; // Valor reserva caso a API falhe
+        }
+    }
+
+    // Função que faz o cálculo da conversão
+    function converterMoeda() {
+        const inputDolar = document.getElementById('valorDolar').value;
+        const divResultado = document.getElementById('resultado');
+
+        if (inputDolar === '' || inputDolar < 0) {
+            divResultado.innerText = "Por favor, insira um valor válido.";
+            divResultado.style.color = "#e74c3c";
+            return;
+        }
+
+        divResultado.style.color = "#2c3e50";
+        const valorEmReais = parseFloat(inputDolar) * cotacaoDolar;
+        
+        // Formata o número para o padrão de moeda brasileiro (R$)
+        divResultado.innerText = valorEmReais.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Executa a busca da cotação ao abrir a página
+    buscarCotacao();
+</script>
+
+</body>
+</html>
